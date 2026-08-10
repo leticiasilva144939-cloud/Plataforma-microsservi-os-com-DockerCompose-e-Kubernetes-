@@ -1,5 +1,5 @@
 # Plataforma-microsservi-os-com-DockerCompose-e-Kubernetes-
-# Pedidos Veloz
+# Pedidos
 
 Projeto acadêmico de Cloud DevOps para uma plataforma de pedidos baseada em microsserviços.
 
