@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pagamento
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pagamento
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: pagamento
+    spec:
+      containers:
+        - name: pagamento
+          image: pedidos-veloz-pagamento:latest
+          ports:
+            - containerPort: 5003
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5003
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 5003
+            initialDelaySeconds: 10
+            periodSeconds: 20
